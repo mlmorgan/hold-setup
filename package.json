@@ -1,0 +1,16 @@
+{
+  "name": "hold-setup",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=chrome100 --legal-comments=eof --outfile=docs/app.js",
+    "start": "npm run build && python3 -m http.server 8000 --directory docs",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "devDependencies": {
+    "@yume-chan/adb": "2.6.4",
+    "@yume-chan/adb-credential-web": "2.1.0",
+    "@yume-chan/adb-daemon-webusb": "2.3.2",
+    "esbuild": "0.28.2"
+  }
+}

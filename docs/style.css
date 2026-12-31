@@ -1,0 +1,54 @@
+@font-face { font-family: "DM Sans"; font-weight: 400; src: url(fonts/dm-sans-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 500; src: url(fonts/dm-sans-500.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 700; src: url(fonts/dm-sans-700.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 800; src: url(fonts/dm-sans-800.woff2) format("woff2"); font-display: swap; }
+
+/* Colours match Theme.kt in the Hold app. */
+:root {
+  color-scheme: light dark;
+  --sunflower: #ffd23f; --action: #1e1b13; --on-action: #ffd23f;
+  --ground: #fff8e6; --ink: #1e1b13; --muted: #5b4e1e; --surface: #fff; --sunk: #f3ebd3; --line: #e8ddbf; --notice: #8a3a12;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --action: #ffd23f; --on-action: #1e1b13;
+    --ground: #16140e; --ink: #fff8e6; --muted: #cbbf9e; --surface: #232016; --sunk: #2e2a1e; --line: #3a3526; --notice: #ffb38a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.5 "DM Sans", system-ui, sans-serif; }
+header { background: var(--sunflower); color: #1e1b13; padding: 14px 24px; font-weight: 800; font-size: 22px; display: flex; align-items: center; gap: 8px; }
+main { max-width: 600px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { font-weight: 800; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+h2 { font-weight: 700; font-size: 20px; margin: 32px 0 8px; }
+h1:focus, .problem:focus { outline: none; }
+p { margin: 0 0 16px; }
+.lead { font-size: 19px; color: var(--muted); }
+.card { list-style: none; margin: 0 0 16px; padding: 0 20px; background: var(--surface); border-radius: 20px; }
+.card li { padding: 14px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.card li:first-child { border-top: 0; }
+.card b { font-weight: 500; display: block; }
+.card span { color: var(--muted); font-size: 15px; display: block; }
+ol.card { counter-reset: n; }
+ol.card li { counter-increment: n; position: relative; padding-left: 40px; }
+ol.card li::before { content: counter(n); position: absolute; left: 0; font-weight: 800; }
+.actions { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+button { font: 700 17px/1 "DM Sans", system-ui, sans-serif; border: 0; border-radius: 999px; padding: 19px 28px; background: var(--action); color: var(--on-action); cursor: pointer; }
+button.secondary { background: var(--sunk); color: var(--ink); }
+button.quiet { background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 12px; }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.notice { background: var(--sunflower); color: #1e1b13; border-radius: 20px; padding: 16px 20px; }
+.note { color: var(--muted); font-size: 15px; }
+.problem { background: var(--surface); border: 2px solid var(--notice); border-radius: 20px; padding: 18px 20px; margin-bottom: 28px; }
+.problem h2 { margin: 0 0 6px; color: var(--notice); }
+.problem p:last-of-type { margin-bottom: 8px; }
+summary { cursor: pointer; font-weight: 500; padding: 6px 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sunk); border-radius: 12px; padding: 12px; font-size: 13px; max-height: 240px; overflow: auto; }
+#progress { margin-bottom: 28px; }
+#progress p { font-weight: 700; margin-bottom: 10px; }
+.track { height: 8px; border-radius: 8px; background: var(--sunk); overflow: hidden; }
+#progress-bar { height: 100%; background: var(--sunflower); border-radius: 8px; width: 0; transition: width 0.3s; }
+progress { width: 100%; height: 10px; accent-color: var(--action); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

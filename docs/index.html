@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Hold</title>
+<meta name="description" content="Set up Hold on your Android phone from your browser.">
+<meta name="theme-color" content="#FFD23F">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="" width="40" height="40"><span>Hold</span>
+</header>
+
+<main>
+  <p id="demo-note" class="note" hidden>Demo with a pretend phone. Nothing is installed.</p>
+
+  <div id="progress" hidden>
+    <p id="progress-text"></p>
+    <div class="track"><div id="progress-bar"></div></div>
+  </div>
+
+  <div id="problem" class="problem" role="alert" tabindex="-1" hidden>
+    <h2 id="problem-title"></h2>
+    <p id="problem-body"></p>
+    <details id="problem-more">
+      <summary>Details</summary>
+      <pre id="problem-detail"></pre>
+      <button id="problem-copy" class="quiet">Copy details</button>
+    </details>
+  </div>
+
+  <section id="start">
+    <h1>Set up Hold on your phone</h1>
+    <p id="need-computer" class="notice" hidden><b>Open this page on a computer.</b> Setup needs a Windows, Mac or Linux computer with Chrome or Edge.</p>
+    <p id="need-browser" class="notice" hidden><b>Open this page in Chrome or Edge.</b> This browser can't talk to phones over USB.</p>
+    <p class="lead">Removing an app is instant. New apps are on hold for a while before you can use them.</p>
+    <p>Plug your Android phone into this computer and this page does the technical part. It takes about 10 minutes, once.</p>
+    <h2>Before you start</h2>
+    <p>You'll sign out of the accounts on your phone for a few minutes, because Android won't allow this kind of app otherwise. Your apps and files stay where they are.</p>
+    <ul class="card">
+      <li><b>Back up your WhatsApp chats</b></li>
+      <li><b>Check you know your Google password</b></li>
+      <li><b>Save your 2FA backup codes</b></li>
+      <li><b>Find a USB cable that carries data</b><span>Some cables only charge</span></li>
+    </ul>
+    <p>Cards in Google Wallet will need adding again.</p>
+    <div class="actions"><button id="start-next">Get started</button></div>
+  </section>
+
+  <section id="debugging" hidden>
+    <h1 tabindex="-1">Turn on USB debugging</h1>
+    <p>This lets the computer finish setup. You can turn it off again afterwards.</p>
+    <ol class="card">
+      <li><b>Open Settings, then About phone</b><span>On Samsung, then Software information</span></li>
+      <li><b>Tap Build number 7 times</b><span>On Xiaomi, tap the MIUI or OS version. Your phone may ask for your PIN</span></li>
+      <li><b>Open Developer options</b><span>Usually in Settings, under System, or at the bottom of Settings</span></li>
+      <li><b>Turn on USB debugging</b></li>
+    </ol>
+    <details>
+      <summary>USB debugging won't turn on</summary>
+      <p>On newer Samsung phones, turn off Auto Blocker first, in Settings under Security and privacy.</p>
+      <p>On Xiaomi, Redmi and POCO phones, also turn on USB debugging (Security settings).</p>
+    </details>
+    <div class="actions"><button id="debugging-next">Done</button></div>
+  </section>
+
+  <section id="connect" hidden>
+    <h1 tabindex="-1">Connect your phone</h1>
+    <ol class="card">
+      <li><b>Unlock your phone and plug it in</b></li>
+      <li><b>Click Connect and choose your phone</b></li>
+      <li><b>Tap Allow on your phone</b></li>
+    </ol>
+    <p>Your phone's details stay on this computer. This page doesn't send them anywhere.</p>
+    <p id="allow" class="notice" role="status" hidden><b>Look at your phone.</b> If it asks to allow USB debugging, tap Allow.</p>
+    <div class="actions"><button id="connect-go">Connect</button></div>
+  </section>
+
+  <section id="accounts" hidden>
+    <h1 tabindex="-1">Remove your accounts</h1>
+    <p id="accounts-loading" role="status">Checking your phone</p>
+    <div id="account-block" hidden>
+      <p>Remove these on your phone. You'll add them back in a few minutes. Don't open those apps until setup is finished, or they may sign back in.</p>
+      <ul id="account-list" class="card" aria-label="Accounts to remove"></ul>
+      <p>This list updates by itself. An account can take a few minutes to go.</p>
+    </div>
+    <div id="user-block" hidden>
+      <p>Your phone also has these extra users or profiles, which Android doesn't allow alongside Hold. They can be a guest, a work profile, Private Space, Secure Folder or cloned apps. Removing one deletes what's inside it, so save anything you need first.</p>
+      <ul id="user-list" class="card" aria-label="Users and profiles to remove"></ul>
+    </div>
+    <p id="all-clear" class="notice" role="status" hidden><b>All clear.</b> Your phone is ready.</p>
+    <div class="actions">
+      <button id="accounts-next" hidden>Next</button>
+      <button id="accounts-open" class="secondary" hidden>Open accounts on my phone</button>
+      <button id="accounts-force" class="quiet" hidden>Try anyway</button>
+    </div>
+  </section>
+
+  <section id="install" hidden>
+    <h1 tabindex="-1">Set up Hold</h1>
+    <p>This installs Hold and gives it permission to put new apps on hold. Keep your phone plugged in and unlocked.</p>
+    <p>Nothing is held until you turn Hold on in the app. To remove Hold later, turn it off in the app first.</p>
+    <div id="install-status" role="status" hidden>
+      <p id="install-text"></p>
+      <progress id="install-bar" max="1"></progress>
+    </div>
+    <div class="actions">
+      <button id="install-go">Set up Hold</button>
+      <button id="install-back" class="quiet">Back to accounts</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <h1 id="done-title" tabindex="-1"></h1>
+    <p id="done-body" class="lead"></p>
+    <p>You can unplug your phone. It's a good idea to turn off USB debugging again in Developer options.</p>
+  </section>
+</main>
+</body>
+</html>
